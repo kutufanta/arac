@@ -3,162 +3,288 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>26 ALU 437 - Araç İletişim</title>
+  <title>Araç Sahibi Bildirim Menüsü</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --ok: #22c55e;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
     body {
-      background: #0f172a;
-      color: #f8fafc;
       min-height: 100vh;
+      background: radial-gradient(circle at top, #1e293b, var(--bg));
+      color: var(--text);
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       padding: 20px;
     }
-    .card {
-      background: #1e293b;
+
+    .panel {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 20px;
       padding: 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-      border: 1px solid #334155;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-    .plate-box {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      color: #0f172a;
-      border: 3px solid #0f172a;
-      border-radius: 10px;
-      overflow: hidden;
-      margin: 0 auto 18px auto;
-      max-width: 240px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
-    .plate-tr {
-      background: #1d4ed8;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 10px 8px;
-      display: flex;
-      align-items: flex-end;
-    }
-    .plate-text {
-      flex: 1;
-      text-align: center;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      padding: 6px 10px;
-    }
+
     h1 {
-      font-size: 18px;
-      text-align: center;
-      margin-bottom: 6px;
-      color: #f1f5f9;
+      font-size: 22px;
+      margin-bottom: 8px;
     }
-    p.sub {
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
       font-size: 13px;
-      text-align: center;
-      color: #94a3b8;
-      margin-bottom: 20px;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .btn-option {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+
+    textarea {
       width: 100%;
-      padding: 14px 16px;
-      background: #334155;
-      color: #f8fafc;
-      text-decoration: none;
+      min-height: 76px;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      font-size: 15px;
-      font-weight: 500;
-      border: 1px solid #475569;
-      transition: transform 0.15s, background 0.15s;
+      padding: 12px;
+      font-size: 14px;
+      resize: vertical;
+      margin-bottom: 16px;
+      outline: none;
     }
-    .btn-option:active {
-      transform: scale(0.98);
-      background: #25d366;
-      color: #0f172a;
+
+    textarea:focus {
+      border-color: var(--accent);
     }
-    .icon { font-size: 20px; }
-    .divider {
-      height: 1px;
-      background: #334155;
-      margin: 16px 0;
-    }
-    .direct-actions {
+
+    .actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
-    .btn-direct {
-      text-align: center;
-      padding: 12px;
-      border-radius: 12px;
-      text-decoration: none;
+
+    button.notify-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
       font-weight: 600;
-      font-size: 14px;
-    }
-    .btn-call {
-      background: #22c55e;
-      color: #052e16;
-    }
-    .btn-sms {
-      background: #3b82f6;
       color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button.notify-btn:active {
+      transform: scale(0.98);
+    }
+
+    button.notify-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-park { background: #2563eb; }
+    .btn-damage { background: #dc2626; }
+    .btn-issue { background: #d97706; color: #111827; }
+    .btn-personal { background: #0d9488; }
+
+    .status {
+      margin-top: 16px;
+      min-height: 22px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .status.ok { color: var(--ok); }
+    .status.err { color: #f87171; }
+
+    .privacy-note {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="plate-box">
-      <div class="plate-tr">TR</div>
-      <div class="plate-text">26 ALU 437</div>
+  <main class="panel">
+    <span class="badge">Gizli Anlık Bildirim Sistemi</span>
+    <h1>Araç Sahibine Ulaş</h1>
+    <p class="subtitle">
+      Telefon numarası paylaşılmaz. Aşağıdaki seçeneklerden birine bastığınızda araç sahibinin telefonuna anında bildirim gönderilir.
+    </p>
+
+    <label for="extraNote">İsteğe bağlı not veya plaka / iletişim bilgisi</label>
+    <textarea
+      id="extraNote"
+      maxlength="240"
+      placeholder="Örn: Ön çıkışı kapatıyor, 5 dakika içinde gelebilirseniz sevinirim."
+    ></textarea>
+
+    <div class="actions">
+      <button
+        class="notify-btn btn-park"
+        data-title="Aracınız Yanlış Park Edilmiş"
+        data-body="Aracınızın yanına gidin, araç hatalı veya engel oluşturacak şekilde park edilmiş."
+        data-priority="high"
+        data-tags="car,warning"
+      >
+        <span>Araç Yanlış Yerde</span>
+        <span>Bildir →</span>
+      </button>
+
+      <button
+        class="notify-btn btn-damage"
+        data-title="Acil: Aracınıza Hasar Verildi"
+        data-body="Aracınızın yanına gidin, aracınızla ilgili hasar bildirimi bırakıldı."
+        data-priority="urgent"
+        data-tags="rotating_light,car"
+      >
+        <span>Araca Hasar Verildi</span>
+        <span>Bildir →</span>
+      </button>
+
+      <button
+        class="notify-btn btn-issue"
+        data-title="Aracınızda Problem Bildirimi"
+        data-body="Aracınızın yanına gidin, aracınızla ilgili bir durum fark edildi."
+        data-priority="high"
+        data-tags="wrench,warning"
+      >
+        <span>Araçta Sorun / Durum Var</span>
+        <span>Bildir →</span>
+      </button>
+
+      <button
+        class="notify-btn btn-personal"
+        data-title="Araç Sahibi İçin Not Bırakıldı"
+        data-body="Aracınızın yanına gidin, sizinle görüşmek isteyen bir not bırakıldı."
+        data-priority="default"
+        data-tags="speech_balloon"
+      >
+        <span>Kişisel / Görüşme Notu</span>
+        <span>Bildir →</span>
+      </button>
     </div>
 
-    <h1>Araç Sahibine Ulaşın</h1>
-    <p class="sub">WhatsApp üzerinden hızlı bildirim göndermek için bir neden seçin:</p>
+    <div id="statusBox" class="status" role="status" aria-live="polite"></div>
 
-    <div class="options">
-      <a class="btn-option" href="https://wa.me/905330481315?text=Merhaba%2C%2026%20ALU%20437%20plakal%C4%B1%20arac%C4%B1n%C4%B1z%20yanl%C4%B1%C5%9F%20park%20edilmi%C5%9F%2C%20m%C3%BCsait%20oldu%C4%9Funuzda%20%C3%A7ekebilir%20misiniz%3F" target="_blank">
-        <span class="icon">🅿️</span>
-        <span>Aracınız yanlış park edilmiş</span>
-      </a>
+    <p class="privacy-note">
+      Gönderilen uyarı doğrudan araç sahibinin bildirim uygulamasına iletilir.
+    </p>
+  </main>
 
-      <a class="btn-option" href="https://wa.me/905330481315?text=Merhaba%2C%2026%20ALU%20437%20plakal%C4%B1%20arac%C4%B1n%C4%B1za%20istemeden%20hasar%20verdim%20%2F%20%C3%A7arpt%C4%B1m.%20%C4%B0leti%C5%9Fime%20ge%C3%A7ebilir%20miyiz%3F" target="_blank">
-        <span class="icon">⚠️</span>
-        <span>Aracınıza hasar verdim / çarptım</span>
-      </a>
+  <script>
+    const NTFY_TOPIC = "furkan_arac_k9x9m2";
+    const NTFY_URL = `https://ntfy.sh/${NTFY_TOPIC}`;
 
-      <a class="btn-option" href="https://wa.me/905330481315?text=Merhaba%2C%2026%20ALU%20437%20plakal%C4%B1%20arac%C4%B1n%C4%B1zda%20bir%20sorun%20var%20(far%20a%C3%A7%C4%B1k%2C%20lastik%20inik%20vb.)." target="_blank">
-        <span class="icon">🔧</span>
-        <span>Aracınızda bir sorun var (far, lastik vb.)</span>
-      </a>
+    const buttons = document.querySelectorAll(".notify-btn");
+    const noteInput = document.getElementById("extraNote");
+    const statusBox = document.getElementById("statusBox");
 
-      <a class="btn-option" href="https://wa.me/905330481315?text=Merhaba%2C%2026%20ALU%20437%20plakal%C4%B1%20arac%C4%B1n%C4%B1zla%20ilgili%20ba%C5%9Fka%20bir%20konuda%20ula%C5%9Fmak%20istiyorum." target="_blank">
-        <span class="icon">💬</span>
-        <span>Kişisel / Diğer bir konu</span>
-      </a>
-    </div>
+    function setButtonsDisabled(disabled) {
+      buttons.forEach((btn) => {
+        btn.disabled = disabled;
+      });
+    }
 
-    <div class="divider"></div>
+    function showStatus(message, type = "") {
+      statusBox.textContent = message;
+      statusBox.className = `status ${type}`.trim();
+    }
 
-    <div class="direct-actions">
-      <a class="btn-direct btn-call" href="tel:+905330481315">📞 Doğrudan Ara</a>
-      <a class="btn-direct btn-sms" href="sms:+905330481315?body=Merhaba%2C%2026%20ALU%20437%20plakal%C4%B1%20arac%C4%B1n%C4%B1z%20i%C3%A7in%20ula%C5%9F%C4%B1yorum.">✉️ SMS Gönder</a>
-    </div>
-  </div>
+    // Türkçe karakterleri HTTP header uyumlu ASCII'ye çevirir
+    function toAsciiHeader(str) {
+      return str
+        .replace(/ğ/g, "g").replace(/Ğ/g, "G")
+        .replace(/ü/g, "u").replace(/Ü/g, "U")
+        .replace(/ş/g, "s").replace(/Ş/g, "S")
+        .replace(/ı/g, "i").replace(/İ/g, "I")
+        .replace(/ö/g, "o").replace(/Ö/g, "O")
+        .replace(/ç/g, "c").replace(/Ç/g, "C")
+        .replace(/[^\x20-\x7E]/g, "");
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", async () => {
+        const baseTitle = button.dataset.title;
+        const baseBody = button.dataset.body;
+        const priority = button.dataset.priority || "high";
+        const tags = button.dataset.tags || "car";
+        const userNote = noteInput.value.trim();
+
+        const fullMessage = userNote
+          ? `${baseBody}\nNot: ${userNote}`
+          : baseBody;
+
+        setButtonsDisabled(true);
+        showStatus("Bildirim gönderiliyor...");
+
+        try {
+          const response = await fetch(NTFY_URL, {
+            method: "POST",
+            headers: {
+              "Title": toAsciiHeader(baseTitle),
+              "Priority": priority,
+              "Tags": tags
+            },
+            body: fullMessage
+          });
+
+          if (!response.ok) {
+            throw new Error(`Sunucu yanıtı: ${response.status}`);
+          }
+
+          noteInput.value = "";
+          showStatus("Bildirim araç sahibinin telefonuna iletildi.", "ok");
+        } catch (err) {
+          showStatus("Bildirim gönderilemedi. Lütfen internet bağlantınızı kontrol edip tekrar deneyin.", "err");
+        } finally {
+          setButtonsDisabled(false);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
