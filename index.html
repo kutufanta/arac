@@ -11,8 +11,6 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --danger: #ef4444;
-      --warn: #f59e0b;
       --ok: #22c55e;
       --border: rgba(255, 255, 255, 0.1);
     }
@@ -152,7 +150,7 @@
     <span class="badge">Gizli Anlık Bildirim Sistemi</span>
     <h1>Araç Sahibine Ulaş</h1>
     <p class="subtitle">
-      Telefon numarası paylaşılmaz. Aşağıdaki seçeneklerden birine bastığınızda araç sahibinin telefonuna anında bildirim gönderilir.
+      Telefon numarası paylaşılmaz. Seçeneklerden birine bastığınızda araç sahibinin telefonuna anında bildirim gönderilir.
     </p>
 
     <label for="extraNote">İsteğe bağlı not veya plaka / iletişim bilgisi</label>
@@ -234,7 +232,6 @@
       statusBox.className = `status ${type}`.trim();
     }
 
-    // Türkçe karakterleri HTTP header uyumlu ASCII'ye çevirir
     function toAsciiHeader(str) {
       return str
         .replace(/ğ/g, "g").replace(/Ğ/g, "G")
